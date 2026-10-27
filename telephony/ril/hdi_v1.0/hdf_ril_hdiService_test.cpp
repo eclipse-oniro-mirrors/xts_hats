@@ -166,6 +166,17 @@ enum class HdiId {
     HREQ_MODEM_GET_MEID,
     HREQ_MODEM_GET_BASEBAND_VERSION,
     HREQ_MODEM_GET_VOICE_RADIO,
+
+    HREQ_EMC_RESCUE_BASE = 600,
+    HREQ_EMC_RESCUE_ENABLE_EMC_RESCUE,
+    HREQ_EMC_RESCUE_MBER_ROLE_ENABLE,
+    HREQ_EMC_RESCUE_NETWORK_SEARCH_ENABLE,
+    HREQ_EMC_RESCUE_CFG_RSRP_RPT,
+    HREQ_EMC_RESCUE_HANGUP,
+    HREQ_EMC_RESCUE_GET_CURRENT_CALLS,
+    HREQ_EMC_RESCUE_ANSWER,
+    HREQ_EMC_RESCUE_SEND_SMS,
+
     HREQ_MODEM_EXIT = 1000
 };
 
@@ -257,6 +268,8 @@ public:
     int32_t CallEmergencyNotice(
         const RilRadioResponseInfo &responseInfo, const EmergencyInfoList &emergencyInfoList) override;
     int32_t CallRsrvccStatusNotify(const RilRadioResponseInfo &responseInfo) override;
+    int32_t EmcRescueCallEndNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        const HDI::Ril::V1_5::EmcRescueCallEndInfo &emcRescueCallEndInfo) override;
     int32_t SetEmergencyCallListResponse(const RilRadioResponseInfo &responseInfo) override;
     int32_t GetEmergencyCallListResponse(
         const RilRadioResponseInfo &responseInfo, const EmergencyInfoList &emergencyInfoList) override;
@@ -446,6 +459,25 @@ public:
     int32_t GetNrOptionModeResponse(const RilRadioResponseInfo &responseInfo, int32_t mode) override;
     int32_t GetRrcConnectionStateUpdated(const RilRadioResponseInfo &responseInfo, int32_t state) override;
     int32_t GetNrSsbIdResponse(const RilRadioResponseInfo &responseInfo, const NrCellSsbIds &nrCellSsbIds) override;
+
+    int32_t EmcRescueNetListNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        const HDI::Ril::V1_5::EmcRescueNetList &emcRescueNetList) override;
+    int32_t EmcRescueRsrpNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        int32_t rsrp) override;
+    int32_t EmcRescueNetStatusNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        const HDI::Ril::V1_5::EmcRescueNetStatus &emcRescueNetStatus) override;
+    int32_t EmcRescueNetGroupNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        const HDI::Ril::V1_5::EmcRescueNetGroup &emcRescueNetGroup) override;
+    int32_t NewEmcRescueMessageNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        const HDI::Ril::V1_5::EmcRescueMessage &emcRescueMessage) override;
+    int32_t EmcRescueStateNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+        int32_t state) override;
+    int32_t EmcRescueCellularDetectedNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
+    int32_t EnableEmcRescueResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
+    int32_t EnableEmcRescueNetworkSearchResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
+    int32_t StartEmcRescueServiceResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
+    int32_t ConfigEmcRescueRsrpReportResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
+    int32_t SendEmcRescueMessageResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo) override;
 
     // Sms
     int32_t NewSmsNotify(
@@ -1548,6 +1580,103 @@ int32_t RilCallback::GetNrSsbIdResponse(const RilRadioResponseInfo &responseInfo
     return 0;
 }
 
+int32_t RilCallback::EmcRescueNetListNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    const HDI::Ril::V1_5::EmcRescueNetList &emcRescueNetList)
+{
+    HDF_LOGI("RilCallback::EmcRescueNetListNotify emcRescueNetList size :%{public}d",
+        emcRescueNetList.num);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueRsrpNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    int32_t rsrp)
+{
+    HDF_LOGI("RilCallback::EmcRescueRsrpNotify rsrp :%{public}d", rsrp);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueNetStatusNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    const HDI::Ril::V1_5::EmcRescueNetStatus &emcRescueNetStatus)
+{
+    HDF_LOGI("RilCallback::EmcRescueNetStatusNotify emcRescueNetStatus :%{public}d",
+        emcRescueNetStatus.status);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueNetGroupNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    const HDI::Ril::V1_5::EmcRescueNetGroup &emcRescueNetGroup)
+{
+    HDF_LOGI("RilCallback::EmcRescueNetGroupNotify emcRescueNetGroup remoteId :%{public}d",
+        emcRescueNetGroup.remoteId);
+    return 0;
+}
+
+int32_t RilCallback::NewEmcRescueMessageNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    const HDI::Ril::V1_5::EmcRescueMessage &emcRescueMessage)
+{
+    HDF_LOGI("RilCallback::NewEmcRescueMessageNotify remoteId :%{public}d",
+        emcRescueMessage.remoteId);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueStateNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    int32_t state)
+{
+    HDF_LOGI("RilCallback::EmcRescueStateNotify state :%{public}d", state);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueCellularDetectedNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::EmcRescueCellularDetectedNotify error:%{public}d", responseInfo.error);
+    return 0;
+}
+
+int32_t RilCallback::EnableEmcRescueResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::EnableEmcRescueResponse error:%{public}d", responseInfo.error);
+    hdiId_ = HdiId::HREQ_EMC_RESCUE_ENABLE_EMC_RESCUE;
+    resultInfo_ = responseInfo;
+    NotifyAll();
+    return 0;
+}
+
+int32_t RilCallback::EnableEmcRescueNetworkSearchResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::EnableEmcRescueNetworkSearchResponse error:%{public}d", responseInfo.error);
+    hdiId_ = HdiId::HREQ_EMC_RESCUE_NETWORK_SEARCH_ENABLE;
+    resultInfo_ = responseInfo;
+    NotifyAll();
+    return 0;
+}
+
+int32_t RilCallback::StartEmcRescueServiceResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::StartEmcRescueServiceResponse error:%{public}d", responseInfo.error);
+    hdiId_ = HdiId::HREQ_EMC_RESCUE_MBER_ROLE_ENABLE;
+    resultInfo_ = responseInfo;
+    NotifyAll();
+    return 0;
+}
+
+int32_t RilCallback::ConfigEmcRescueRsrpReportResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::ConfigEmcRescueRsrpReportResponse error:%{public}d", responseInfo.error);
+    hdiId_ = HdiId::HREQ_EMC_RESCUE_CFG_RSRP_RPT;
+    resultInfo_ = responseInfo;
+    NotifyAll();
+    return 0;
+}
+
+int32_t RilCallback::SendEmcRescueMessageResponse(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo)
+{
+    HDF_LOGI("RilCallback::SendEmcRescueMessageResponse error:%{public}d", responseInfo.error);
+    hdiId_ = HdiId::HREQ_EMC_RESCUE_SEND_SMS;
+    resultInfo_ = responseInfo;
+    NotifyAll();
+    return 0;
+}
+
 // Call
 int32_t RilCallback::CallEmergencyNotice(
     const RilRadioResponseInfo &responseInfo, const EmergencyInfoList &emergencyInfoList)
@@ -1596,6 +1725,14 @@ int32_t RilCallback::CallSsNotice(const RilRadioResponseInfo &responseInfo, cons
 int32_t RilCallback::CallRsrvccStatusNotify(const RilRadioResponseInfo &responseInfo)
 {
     HDF_LOGI("GetBoolResult CallRsrvccStatusNotify slotId : %{public}d", responseInfo.slotId);
+    return 0;
+}
+
+int32_t RilCallback::EmcRescueCallEndNotify(const HDI::Ril::V1_1::RilRadioResponseInfo &responseInfo,
+    const HDI::Ril::V1_5::EmcRescueCallEndInfo &emcRescueCallEndInfo)
+{
+    HDF_LOGI("GetBoolResult EmcRescueCallEndNotify slotId : %{public}d, callId: %{public}d, cause: %{public}d,",
+        responseInfo.slotId, emcRescueCallEndInfo.callId, emcRescueCallEndInfo.cause);
     return 0;
 }
 
@@ -3776,6 +3913,116 @@ HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_GetNrOptionMode_V1_0200, Function
     WaitFor(WAIT_TIME_SECOND);
     EXPECT_EQ(SUCCESS, ret);
     ASSERT_TRUE(GetBoolResult(HdiId::HREQ_NETWORK_GET_NR_OPTION_MODE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_EnableEmcRescue_V1_0100, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_1)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->EnableEmcRescue(SLOTID_1, GetSerialId(), 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_ENABLE_EMC_RESCUE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_EnableEmcRescue_V1_0200, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_2)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->EnableEmcRescue(SLOTID_2, GetSerialId(), 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_ENABLE_EMC_RESCUE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_EnableEmcRescueNetworkSearch_V1_0100, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_1)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->EnableEmcRescueNetworkSearch(SLOTID_1, GetSerialId(), 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_NETWORK_SEARCH_ENABLE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_EnableEmcRescueNetworkSearch_V1_0200, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_2)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->EnableEmcRescueNetworkSearch(SLOTID_2, GetSerialId(), 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_NETWORK_SEARCH_ENABLE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_StartEmcRescueService_V1_0100, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_1)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->StartEmcRescueService(SLOTID_1, GetSerialId(), 0, 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_MBER_ROLE_ENABLE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_StartEmcRescueService_V1_0200, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_2)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->StartEmcRescueService(SLOTID_2, GetSerialId(), 0, 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_MBER_ROLE_ENABLE));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_ConfigEmcRescueRsrpReport_V1_0100, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_1)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->ConfigEmcRescueRsrpReport(SLOTID_1, GetSerialId(), 0, 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_CFG_RSRP_RPT));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_ConfigEmcRescueRsrpReport_V1_0200, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_2)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->ConfigEmcRescueRsrpReport(SLOTID_2, GetSerialId(), 0, 0);
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_CFG_RSRP_RPT));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_SendEmcRescueMessage_V1_0100, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_1)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->SendEmcRescueMessage(SLOTID_1, GetSerialId(), 0, "");
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_SEND_SMS));
+}
+
+HWTEST_F(HdfRilHdiTest, Telephony_DriverSystem_SendEmcRescueMessage_V1_0200, Function | MediumTest | Level3)
+{
+    if (!IsReady(SLOTID_2)) {
+        return;
+    }
+    int32_t ret = g_rilInterface->SendEmcRescueMessage(SLOTID_2, GetSerialId(), 0, "");
+    WaitFor(WAIT_TIME_SECOND);
+    EXPECT_EQ(SUCCESS, ret);
+    ASSERT_TRUE(GetBoolResult(HdiId::HREQ_EMC_RESCUE_SEND_SMS));
 }
 
 /**
