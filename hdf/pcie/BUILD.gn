@@ -21,6 +21,8 @@ group("HatsHdfPcieTest") {
     deps = [
       "hdiService:HatsHdfPcieServiceTest",
       "hdiService_additional:HatsHdfPcieServiceAdditionalTest",
+      
+      #"benchmarktest:HatsHdfPcieBenchmarkTest",
     ]
   }
 }
