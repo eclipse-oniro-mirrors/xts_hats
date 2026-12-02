@@ -64,7 +64,7 @@ void HatsHdfPcieServiceAdditionalTest::TearDown()
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceGetPcieDevicesTimes001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     size_t deviceNum = 0;
     bool baselineRecorded = false;
@@ -91,7 +91,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceGetPcieDevicesTimes001,
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceGetPcieDevicesFields001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDeviceInfo> devices;
     int32_t ret = g_pcieInterface->GetPcieDevices(devices);
@@ -121,7 +121,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceGetPcieDevicesFields001
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversEmpty001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDriverLoadItem> loadRequests;
     std::vector<PcieDriverLoadResult> loadResults;
@@ -138,7 +138,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversEmpty001
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidPath001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDriverLoadItem> loadRequests;
     PcieDriverLoadItem item;
@@ -150,13 +150,12 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidP
 
     std::vector<PcieDriverLoadResult> loadResults;
     int32_t ret = g_pcieInterface->LoadPcieDrivers(loadRequests, loadResults);
-    EXPECT_NE(HDF_SUCCESS, ret);
-    if (!loadResults.empty()) {
-        ASSERT_EQ(loadRequests.size(), loadResults.size());
-        EXPECT_EQ(item.driverIdentity.boardId, loadResults[0].driverIdentity.boardId);
-        printf("statusCode[%d], statusMessage[%s]\n",
-            loadResults[0].statusCode, loadResults[0].statusMessage.c_str());
-    }
+    EXPECT_EQ(HDF_SUCCESS, ret);
+    ASSERT_EQ(loadRequests.size(), loadResults.size());
+    EXPECT_EQ(item.driverIdentity.boardId, loadResults[0].driverIdentity.boardId);
+    EXPECT_EQ(true, loadResults[0].statusCode != HDF_SUCCESS);
+    printf("statusCode[%d], statusMessage[%s]\n",
+        loadResults[0].statusCode, loadResults[0].statusMessage.c_str());
 }
 
 /* *
@@ -167,7 +166,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidP
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidModule001,
     Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDriverLoadItem> loadRequests;
     PcieDriverLoadItem item;
@@ -179,13 +178,12 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidM
 
     std::vector<PcieDriverLoadResult> loadResults;
     int32_t ret = g_pcieInterface->LoadPcieDrivers(loadRequests, loadResults);
-    EXPECT_NE(HDF_SUCCESS, ret);
-    if (!loadResults.empty()) {
-        ASSERT_EQ(loadRequests.size(), loadResults.size());
-        EXPECT_EQ(item.driverIdentity.boardId, loadResults[0].driverIdentity.boardId);
-        printf("statusCode[%d], statusMessage[%s]\n",
-            loadResults[0].statusCode, loadResults[0].statusMessage.c_str());
-    }
+    EXPECT_EQ(HDF_SUCCESS, ret);
+    ASSERT_EQ(loadRequests.size(), loadResults.size());
+    EXPECT_EQ(item.driverIdentity.boardId, loadResults[0].driverIdentity.boardId);
+    EXPECT_EQ(true, loadResults[0].statusCode != HDF_SUCCESS);
+    printf("statusCode[%d], statusMessage[%s]\n",
+        loadResults[0].statusCode, loadResults[0].statusMessage.c_str());
 }
 
 /* *
@@ -195,7 +193,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversInvalidM
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversOptions001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDriverLoadItem> loadRequests;
     PcieDriverLoadItem item;
@@ -224,7 +222,7 @@ HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversOptions0
  */
 HWTEST_F(HatsHdfPcieServiceAdditionalTest, testhdiServiceLoadPcieDriversMulti001, Function | MediumTest | Level1)
 {
-    ASSERT_NE(nullptr, g_pcieInterface);
+    ASSERT_EQ(true, g_pcieInterface != nullptr);
 
     std::vector<PcieDriverLoadItem> loadRequests;
     for (int32_t i = 0; i < 5; i++) {
