@@ -18,6 +18,10 @@ import("//test/xts/tools/build/suite.gni")
 module_output_path = "hats/external_device_manager"
 ohos_moduletest_suite("HatsHdfExternalDeviceManagerTest") {
   module_out_path = module_output_path
+  sanitize = {
+    cfi = true
+    cfi_cross_dso = true
+  }
   sources = [
     "${ext_mgr_path}/services/native/driver_extension_manager/src/driver_ext_mgr_types.cpp",
     "device_manager_test.cpp",
