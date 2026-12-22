@@ -54,12 +54,11 @@ public:
         return onResultResult_;
     }
 
-    int32_t OnGetData(const std::vector<uint8_t>& algoParameter, uint64_t authSubType, uint32_t algoVersion,
+    int32_t OnGetData(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
          const std::vector<uint8_t>& challenge, const std::string &complexityReg) override
     {
-        cout << "algoVersion is " << algoVersion << endl;
-        cout << " algoParameter len is " << algoParameter.size() << endl;
         cout << " authSubType is " << authSubType << endl;
+        cout << "algoParameters size is " << algoParameters.size() << endl;
         return onGetDataResult_;
     }
 
@@ -71,14 +70,6 @@ public:
     int32_t OnMessage(int32_t destRole, const std::vector<uint8_t>& msg) override
     {
         return onMessageResult_;
-    }
-
-    int32_t OnGetDataExt(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
-        const std::vector<uint8_t>& challenge, const std::string& complexityReg) override
-    {
-        cout << "authSubType is " << authSubType << endl;
-        cout << "algoParameters size is " << algoParameters.size() << endl;
-        return onGetDataResult_;
     }
 
 private:
@@ -208,16 +199,16 @@ HWTEST_F(UserIamPinAuthTestAdditional, testPinAuthTestOnSetData001, Function | M
     FillTestUint8Vector(parcel, data);
     uint32_t pinLength = parcel.ReadUint32();;
     int32_t resultCode = 0;
-    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
     scheduleId = 0x7FFFFFFFFFFFFFFF;
-    ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
     scheduleId = 0xFFFFFFFFFFFFFFFF;
 
-    ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
 }
@@ -235,15 +226,15 @@ HWTEST_F(UserIamPinAuthTestAdditional, testPinAuthTestOnSetData004, Function | M
     FillTestUint8Vector(parcel, data);
     uint32_t pinLength = parcel.ReadUint32();;
     int32_t resultCode = 0;
-    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
     authSubType = 0x7FFFFFFFFFFFFFFF;
-    ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
     authSubType = 0xFFFFFFFFFFFFFFFF;
-    ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
 }
@@ -260,13 +251,13 @@ HWTEST_F(UserIamPinAuthTestAdditional, testPinAuthTestOnSetData007, Function | M
     std::vector<uint8_t> data;
     uint32_t pinLength = parcel.ReadUint32();;
     int32_t resultCode = 0;
-    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
     for (int32_t i = 0; i < 1000; i++) {
         data.push_back(i);
     }
-    ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is" << ret << endl;
     EXPECT_NE(ret, 0);
 }
@@ -286,7 +277,7 @@ HWTEST_F(UserIamPinAuthTestAdditional, testPinAuthTestOnSetData009, Function | M
     int32_t ret = 0;
     for (int32_t i = 0; i < 1000; i++) {
         int32_t resultCode = 0;
-        ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+        ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
         cout << "ret is" << ret << endl;
         EXPECT_NE(ret, 0);
     }
@@ -479,20 +470,20 @@ HWTEST_F(UserIamPinAuthTestAdditional, testPinAuthTestDelete001, Function | Medi
 {
     cout << "start Delete" << endl;
     uint64_t templateId = 0;
-    int32_t ret = g_executorImpl.Delete(templateId);
+    int32_t ret = g_executorImpl.Delete(templateId, {});
     cout << "ret is " << ret << endl;
     EXPECT_NE(ret, 0);
     templateId = 0x7FFFFFFFFFFFFFFF;
-    ret = g_executorImpl.Delete(templateId);
+    ret = g_executorImpl.Delete(templateId, {});
     cout << "ret is " << ret << endl;
     EXPECT_NE(ret, 0);
     templateId = 0xFFFFFFFFFFFFFFFF;
-    ret = g_executorImpl.Delete(templateId);
+    ret = g_executorImpl.Delete(templateId, {});
     cout << "ret is " << ret << endl;
     EXPECT_NE(ret, 0);
     templateId = 0;
     for (int32_t i = 0; i < 1000; i++) {
-        ret = g_executorImpl.Delete(templateId);
+        ret = g_executorImpl.Delete(templateId, {});
         cout << "ret is " << ret << endl;
         EXPECT_NE(ret, 0);
     }
