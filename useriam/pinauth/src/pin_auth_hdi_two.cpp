@@ -58,12 +58,11 @@ public:
         return onResultResult_;
     }
 
-    int32_t OnGetData(const std::vector<uint8_t>& algoParameter, uint64_t authSubType, uint32_t algoVersion,
+    int32_t OnGetData(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
          const std::vector<uint8_t>& challenge, const std::string &complexityReg) override
     {
-        cout << "algoVersion is " << algoVersion << endl;
-        cout << " algoParameter len is " << algoParameter.size() << endl;
         cout << " authSubType is " << authSubType << endl;
+        cout << "algoParameters size is " << algoParameters.size() << endl;
         return onGetDataResult_;
     }
 
@@ -75,14 +74,6 @@ public:
     int32_t OnMessage(int32_t destRole, const std::vector<uint8_t>& msg) override
     {
         return onMessageResult_;
-    }
-
-    int32_t OnGetDataExt(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
-        const std::vector<uint8_t>& challenge, const std::string& complexityReg) override
-    {
-        cout << "authSubType is " << authSubType << endl;
-        cout << "algoParameters size is " << algoParameters.size() << endl;
-        return onGetDataResult_;
     }
 
 private:

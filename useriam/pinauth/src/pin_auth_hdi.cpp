@@ -60,12 +60,11 @@ public:
         return onResultResult_;
     }
 
-    int32_t OnGetData(const std::vector<uint8_t>& algoParameter, uint64_t authSubType, uint32_t algoVersion,
+    int32_t OnGetData(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
          const std::vector<uint8_t>& challenge, const std::string &complexityReg) override
     {
-        cout << "algoVersion is " << algoVersion << endl;
-        cout << " algoParameter len is " << algoParameter.size() << endl;
         cout << " authSubType is " << authSubType << endl;
+        cout << "algoParameters size is " << algoParameters.size() << endl;
         return onGetDataResult_;
     }
 
@@ -77,14 +76,6 @@ public:
     int32_t OnMessage(int32_t destRole, const std::vector<uint8_t>& msg) override
     {
         return onMessageResult_;
-    }
-
-    int32_t OnGetDataExt(const std::vector<PinAlgoParameter>& algoParameters, uint64_t authSubType,
-        const std::vector<uint8_t>& challenge, const std::string& complexityReg) override
-    {
-        cout << "authSubType is " << authSubType << endl;
-        cout << "algoParameters size is " << algoParameters.size() << endl;
-        return onGetDataResult_;
     }
 
 private:
@@ -185,7 +176,7 @@ HWTEST_F(UserIamPinAuthTest, Security_IAM_PinAuth_HDI_FUNC_0104, Function | Medi
     FillTestUint8Vector(parcel, data);
     uint32_t pinLength = 0;
     int32_t resultCode = 0;
-    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, data, pinLength, resultCode);
+    int32_t ret = g_executorImpl.SetData(scheduleId, authSubType, { { data } }, pinLength, resultCode);
     cout << "ret is " << ret << endl;
     ASSERT_EQ(ret != Expectedvalue, true);
 }
@@ -243,7 +234,7 @@ HWTEST_F(UserIamPinAuthTest, Security_IAM_PinAuth_HDI_FUNC_0107, Function | Medi
 {
     cout << "start Delete" << endl;
     uint64_t templateId = parcel.ReadUint64();
-    int32_t ret = g_executorImpl.Delete(templateId);
+    int32_t ret = g_executorImpl.Delete(templateId, {});
     cout << "ret is " << ret << endl;
     ASSERT_EQ(ret != Expectedvalue, true);
 }
