@@ -16,7 +16,7 @@
 #include "hdi_test_device.h"
 #include <mutex>
 #include "v1_0/include/idisplay_buffer.h"
-#include "v1_6/display_composer_type.h"
+#include "v1_6/include/idisplay_composer_interface.h"
 #include "hdi_test_device_common.h"
 
 namespace OHOS {
@@ -47,6 +47,9 @@ int32_t HdiTestDevice::InitDevice()
     uint32_t retryCount = 0;
     while (displayDevice_ == nullptr && retryCount < maxRetryCount) {
         displayDevice_ = Composer::V1_6::IDisplayComposerInterface::Get();
+        if (displayDevice_ == nullptr) {
+            displayDevice_ = Composer::V1_5::IDisplayComposerInterface::Get();
+        }
         if (displayDevice_ == nullptr) {
             usleep(waitTimeInterval);
             ++retryCount;
