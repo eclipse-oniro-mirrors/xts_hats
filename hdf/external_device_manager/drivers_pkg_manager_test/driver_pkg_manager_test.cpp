@@ -121,6 +121,7 @@ void DriverPkgManagerTest::LoadCallback::OnLoadSystemAbilityFail(int32_t systemA
     std::cout << "load failed: systemAbilityId:" << systemAbilityId << std::endl;
     g_loadStatus = LoadStatus::LOAD_FAILED;
     g_saObject = nullptr;
+    cout << "OnLoadSystemAbilityFail" << endl;
 }
 
 HWTEST_F(DriverPkgManagerTest, SUB_Driver_Ext_PkgManager_0100, TestSize.Level1)
