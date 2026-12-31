@@ -17,10 +17,9 @@ import("//test/xts/tools/build/suite.gni")
 
 group("HatsHdfExternalDeviceTest") {
   testonly = true
-  if (hats_rich == true) {
-    deps = []
-  } else {
-    deps = [
+  deps = []
+  if (hats_rich != true && external_device_manager_enable_service) {
+    deps += [
       "bus_extension_usb:HatsHdfExternalBusUsbTest",
       "ddk_base_test:HatsHdfExternalDdkBaseTest",
       "device_manager_test:HatsHdfExternalDeviceManagerTest",
